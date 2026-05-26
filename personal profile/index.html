@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welly Laisimau | Professional Florist & Botanical Artist</title>
+    <meta name="description" content="Website profil pribadi Welly Laisimau, seorang Florist profesional asal Kupang yang memadukan keindahan berkebun dan seni menggambar dalam aransemen bunga premium.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons for Socials -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. SISTEM DESAIN & VARIABEL (CSS VARIABLES)
+           ========================================================================== */
+        :root {
+            /* Palette Terinspirasi dari contoh.png */
+            --gold-primary: #e5a93b;       /* Emas mustard premium */
+            --gold-dark: #b88225;          /* Emas tua untuk hover/aksen */
+            --gold-light: #f7d58b;         /* Emas muda lembut */
+            --charcoal: #222222;           /* Abu-abu arang sangat gelap */
+            --charcoal-light: #444444;     /* Abu-abu arang sedang */
+            --bg-warm: #FAF8F5;            /* Off-white hangat estetik */
+            --bg-white: #ffffff;           /* Putih murni */
+            --white-trans: rgba(255, 255, 255, 0.85);
+            --charcoal-trans: rgba(34, 34, 34, 0.05);
+
+            /* Typography */
+            --font-headings: 'Outfit', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+
+            /* Transitions */
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: all 0.25s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-warm);
+            color: var(--charcoal-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-headings);
+            color: var(--charcoal);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Scrollbar Kustom */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-warm);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-dark);
+        }
+
+        /* Container Responsif */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Tombol Premium */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 2rem;
+            font-family: var(--font-headings);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--gold-primary);
+            color: var(--bg-white);
+            box-shadow: 0 10px 20px rgba(229, 169, 59, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(229, 169, 59, 0.35);
+        }
+
+        .btn-outline {
+            border-color: var(--charcoal);
+            color: var(--charcoal);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--charcoal);
+            color: var(--bg-white);
+            transform: translateY(-3px);
+        }
+
+        /* ==========================================================================
+           2. ELEMEN DEKORATIF GEOMETRIS (BROSUR STYLE)
+           ========================================================================== */
+        
+        /* Segitiga Emas Kanan Atas (Hero) */
+        .decor-triangle-tr {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: clamp(180px, 20vw, 350px);
+            height: clamp(180px, 20vw, 350px);
+            background: var(--gold-primary);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+            z-index: 1;
+            opacity: 0.95;
+            pointer-events: none;
+        }
+
+        /* Segitiga Emas Kiri Bawah (Hero) */
+        .decor-wedge-bl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: clamp(250px, 28vw, 420px);
+            height: clamp(250px, 28vw, 420px);
+            background: var(--gold-primary);
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+            z-index: 1;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            padding: 3rem;
+        }
+
+        /* Garis Putih Geometris di Dalam Segitiga Kiri Bawah */
+        .decor-wedge-bl::after {
+            content: '';
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60%;
+            height: 60%;
+            border: 2px solid var(--bg-white);
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+            pointer-events: none;
+        }
+
+        /* Segitiga Emas Kiri Tengah (About) */
+        .decor-wedge-left {
+            position: absolute;
+            left: 0;
+            top: 15%;
+            width: clamp(120px, 15vw, 240px);
+            height: clamp(240px, 30vw, 480px);
+            background: var(--gold-primary);
+            clip-path: polygon(0 0, 100% 25%, 0 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Segitiga Emas Kanan Bawah (About) */
+        .decor-triangle-br {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: clamp(150px, 18vw, 300px);
+            height: clamp(150px, 18vw, 300px);
+            background: var(--gold-primary);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Teks Vertikal Dekoratif */
+        .vertical-text-left {
+            position: absolute;
+            bottom: 3.5rem;
+            left: 2.2rem;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            color: var(--charcoal);
+            font-family: var(--font-headings);
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.25em;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+
+        .vertical-text-right {
+            position: absolute;
+            top: 25%;
+            right: 2rem;
+            writing-mode: vertical-rl;
+            color: var(--gold-primary);
+            font-family: var(--font-headings);
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 0.25em;
+            z-index: 2;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        /* ==========================================================================
+           3. STICKY HEADER & NAVIGASI
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            transition: var(--transition-smooth);
+            padding: 1.5rem 0;
+        }
+
+        header.scrolled {
+            background-color: var(--white-trans);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo Brand WL */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-headings);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            letter-spacing: 0.05em;
+        }
+
+        .logo-badge {
+            width: 40px;
+            height: 40px;
+            background-color: var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-white);
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(229, 169, 59, 0.3);
+            border: 2px solid var(--bg-white);
+        }
+
+        .logo-text span {
+            color: var(--gold-primary);
+        }
+
+        /* Nav Links */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            font-family: var(--font-headings);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--charcoal-light);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold-primary);
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--gold-primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Burger Menu (Mobile Only) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 101;
+            border: none;
+            background: transparent;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: var(--charcoal);
+            transition: var(--transition-fast);
+            border-radius: 2px;
+        }
+
+        /* Menu Toggle Active State */
+        .menu-toggle.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+            background-color: var(--gold-primary);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+            background-color: var(--gold-primary);
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION (REPLIKASI COVER BROSUR)
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            background-color: var(--bg-warm);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Sisi Teks Hero */
+        .hero-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-pretitle {
+            font-family: var(--font-headings);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-pretitle::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold-primary);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 5.5vw, 5.2rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-headings);
+            font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--charcoal-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-divider {
+            width: 120px;
+            height: 4px;
+            background-color: var(--gold-primary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            color: var(--charcoal-light);
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .meta-item i {
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Sisi Gambar Hero (Arched Image Frame) */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        /* Bingkai Melengkung (Arch Frame) */
+        .arch-frame {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1 / 1.25;
+            border-top-left-radius: 210px;
+            border-top-right-radius: 210px;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+            border: 8px solid var(--bg-white);
+            background: var(--bg-white);
+            z-index: 2;
+            transition: var(--transition-smooth);
+        }
+
+        .arch-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            filter: contrast(1.03) brightness(0.98) sepia(0.08); /* warm look */
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .arch-frame:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 40px 70px rgba(229, 169, 59, 0.25);
+        }
+
+        .arch-frame:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Hiasan Titik Hitam & Segitiga Emas di Belakang Arch */
+        .arch-decor-dot {
+            position: absolute;
+            top: 15%;
+            left: -20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--charcoal);
+            z-index: 1;
+            animation: float-y 5s ease-in-out infinite alternate;
+        }
+
+        .arch-decor-yellow {
+            position: absolute;
+            top: -25px;
+            right: -25px;
+            width: 130px;
+            height: 130px;
+            background: var(--gold-primary);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+            z-index: 1;
+            animation: float-x 6s ease-in-out infinite alternate;
+        }
+
+        /* Animasi Mengapung Khas Brosur Dinamis */
+        @keyframes float-y {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+
+        @keyframes float-x {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(10px, 10px); }
+        }
+
+        /* Indikator Alamat Web Brosur di Bawah */
+        .hero-web-url {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-headings);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            color: var(--charcoal-light);
+            opacity: 0.5;
+            z-index: 5;
+            text-transform: uppercase;
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 4rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            z-index: 5;
+            color: var(--charcoal-light);
+            cursor: pointer;
+        }
+
+        .scroll-down span {
+            writing-mode: vertical-rl;
+            font-family: var(--font-headings);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .scroll-down i {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+            60% { transform: translateY(-3px); }
+        }
+
+        /* ==========================================================================
+           5. ABOUT SECTION (REPLIKASI HALAMAN DALAM BROSUR)
+           ========================================================================== */
+        .about {
+            padding: 10rem 0;
+            position: relative;
+            background-color: var(--bg-white);
+            overflow: hidden;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        /* Sisi Gambar (Arched Frame dengan Aksen Diagonal Menyilang) */
+        .about-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .about-image-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-arch-frame {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 1 / 1.25;
+            border-top-left-radius: 180px;
+            border-top-right-radius: 180px;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            overflow: hidden;
+            border: 8px solid var(--bg-warm);
+            background: var(--bg-warm);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+            z-index: 2;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .about-arch-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-arch-frame:hover {
+            transform: scale(1.02);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.15);
+        }
+
+        /* Aksen Garis Putih Geometris Menyamping khas contoh.png */
+        .about-image-overlay-stroke {
+            position: absolute;
+            top: -20px;
+            left: -30px;
+            width: 100%;
+            height: 100%;
+            border-left: 6px solid var(--gold-primary);
+            border-top: 6px solid var(--gold-primary);
+            pointer-events: none;
+            z-index: 3;
+            transform: skewY(-10deg);
+            opacity: 0.9;
+        }
+
+        /* Sisi Konten Teks */
+        .about-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .about-title {
+            font-size: clamp(2.5rem, 4vw, 3.8rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .about-desc {
+            font-size: 1.05rem;
+            color: var(--charcoal-light);
+            margin-bottom: 3rem;
+            text-align: justify;
+        }
+
+        /* Grid Box Filosofi (Meniru Layout Visi/Misi Brosur) */
+        .about-philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .philosophy-box {
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--gold-primary);
+        }
+
+        .philosophy-num {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .philosophy-title {
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .philosophy-text {
+            font-size: 0.9rem;
+            color: var(--charcoal-light);
+        }
+
+        /* ==========================================================================
+           6. INTERACTIVE PORTFOLIO GALLERY SECTION
+           ========================================================================== */
+        .portfolio {
+            padding: 8rem 0;
+            background-color: var(--bg-warm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .portfolio-pretitle {
+            font-family: var(--font-headings);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--gold-primary);
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .portfolio-title {
+            font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .portfolio-divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold-primary);
+            margin: 0 auto 2rem auto;
+        }
+
+        /* Filter Tabs */
+        .portfolio-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3.5rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-white);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: var(--charcoal-light);
+            font-family: var(--font-headings);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.75rem 1.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: var(--transition-fast);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--charcoal);
+            color: var(--bg-white);
+            border-color: var(--charcoal);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Grid Portofolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            z-index: 5;
+            position: relative;
+        }
+
+        /* Kartu Galeri Portofolio */
+        .portfolio-card {
+            background: var(--bg-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            transition: var(--transition-smooth);
+            position: relative;
+            opacity: 1;
+            transform: scale(1);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .portfolio-card.hidden {
+            display: none;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #eaeaea;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .portfolio-card:hover .card-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        /* Overlay Aksen Warna Emas saat Hover */
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(229, 169, 59, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-fast);
+            z-index: 2;
+        }
+
+        .portfolio-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .overlay-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--bg-white);
+            color: var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transform: scale(0.7);
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-card:hover .overlay-icon {
+            transform: scale(1);
+        }
+
+        /* Detail Informasi Kartu */
+        .card-info {
+            padding: 1.8rem;
+        }
+
+        .card-category {
+            font-family: var(--font-headings);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--charcoal-light);
+            margin-bottom: 1.2rem;
+        }
+
+        .card-link {
+            font-family: var(--font-headings);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--charcoal);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-link i {
+            transition: transform 0.25s ease;
+        }
+
+        .portfolio-card:hover .card-link {
+            color: var(--gold-primary);
+        }
+
+        .portfolio-card:hover .card-link i {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+           7. HUBUNGI SAYA (CONTACT SECTION)
+           ========================================================================== */
+        .contact {
+            padding: 8rem 0;
+            background-color: var(--bg-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+            align-items: flex-start;
+        }
+
+        /* Sisi Informasi */
+        .contact-info {
+            position: relative;
+            z-index: 5;
+        }
+
+        .contact-pretitle {
+            font-family: var(--font-headings);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--gold-primary);
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .contact-title {
+            font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold-primary);
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-desc {
+            font-size: 1.05rem;
+            color: var(--charcoal-light);
+            margin-bottom: 3.5rem;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: var(--bg-warm);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            border: 1px solid rgba(229, 169, 59, 0.25);
+            transition: var(--transition-fast);
+        }
+
+        .contact-item:hover .contact-icon {
+            background-color: var(--gold-primary);
+            color: var(--bg-white);
+            transform: scale(1.08);
+            box-shadow: 0 8px 15px rgba(229, 169, 59, 0.25);
+        }
+
+        .contact-detail-title {
+            font-family: var(--font-headings);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-detail-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        /* Sisi Formulir Kustom */
+        .contact-form-wrapper {
+            background: var(--bg-warm);
+            padding: 3.5rem;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 5;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .form-title {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--gold-primary);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-label {
+            display: block;
+            font-family: var(--font-headings);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--charcoal-light);
+            margin-bottom: 0.6rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background-color: var(--bg-white);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 1rem 1.2rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            border-radius: 4px;
+            transition: var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 4px rgba(229, 169, 59, 0.12);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Notifikasi Form Berhasil */
+        .form-alert {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-left: 5px solid #28a745;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           8. FOOTER
+           ========================================================================== */
+        footer {
+            background-color: var(--charcoal);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 4.5rem 0 2rem 0;
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo {
+            color: var(--bg-white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo .logo-badge {
+            border-color: var(--charcoal);
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            max-width: 320px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--bg-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+        }
+
+        .social-icon:hover {
+            background-color: var(--gold-primary);
+            color: var(--bg-white);
+            transform: translateY(-4px);
+        }
+
+        .footer-title {
+            color: var(--bg-white);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 35px;
+            height: 2px;
+            background-color: var(--gold-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-primary);
+            padding-left: 4px;
+        }
+
+        .footer-hours-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-hours-list span {
+            font-weight: 600;
+            color: var(--bg-white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        /* ==========================================================================
+           9. ANIMASI REVEAL SAAT DI-SCROLL (SCROLL REVEAL)
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active, .reveal-left.active, .reveal-right.active {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* ==========================================================================
+           10. LAYOUT RESPONSIVE (MEDIA QUERIES)
+           ========================================================================== */
+        
+        /* Layar Sedang (Desktop Kecil & Tablet - max 1024px) */
+        @media screen and (max-width: 1024px) {
+            .hero-grid {
+                gap: 2.5rem;
+            }
+
+            .about-grid {
+                gap: 3.5rem;
+            }
+
+            .contact-grid {
+                gap: 3.5rem;
+            }
+        }
+
+        /* Layar Tablet (max 768px) */
+        @media screen and (max-width: 768px) {
+            /* Header & Nav */
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background-color: var(--bg-white);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                box-shadow: -10px 0 35px rgba(0,0,0,0.1);
+                transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                z-index: 100;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            /* Layout Hero ke 1 Kolom */
+            .hero {
+                padding-top: 120px;
+                padding-bottom: 5rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 4rem;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-divider {
+                margin: 0 auto 2rem auto;
+            }
+
+            .hero-meta {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1.5rem 2.5rem;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: -1; /* Gambar ditaruh di atas di mobile */
+            }
+
+            .arch-frame {
+                max-width: 320px;
+                border-top-left-radius: 160px;
+                border-top-right-radius: 160px;
+            }
+
+            .arch-decor-yellow {
+                right: -10px;
+                top: -10px;
+            }
+
+            /* Layout About ke 1 Kolom */
+            .about {
+                padding: 6rem 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .about-visual {
+                order: -1;
+            }
+
+            .about-arch-frame {
+                max-width: 280px;
+                border-top-left-radius: 140px;
+                border-top-right-radius: 140px;
+            }
+
+            .about-philosophy-grid {
+                gap: 1.5rem;
+            }
+
+            /* Layout Contact ke 1 Kolom */
+            .contact {
+                padding: 6rem 0;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .contact-form-wrapper {
+                padding: 2rem;
+            }
+
+            /* Footer */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        /* Layar Mobile Kecil (max 480px) */
+        @media screen and (max-width: 480px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-philosophy-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .portfolio-tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.75rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .vertical-text-left, .vertical-text-right {
+                display: none; /* Menyembunyikan dekorasi vertikal di layar super kecil agar lega */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DEKORASI GEOMETRIS BACKGROUND (Sesuai contoh.png) -->
+    <div class="decor-triangle-tr"></div>
+    <div class="decor-wedge-left"></div>
+
+    <!-- ==========================================================================
+       HEADER & NAVIGASI MELAYANG
+       ========================================================================== */ -->
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <div class="logo-badge">W</div>
+                <div class="logo-text">WELLY<span>LAISIMAU</span></div>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Buka Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link active">Beranda</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#portfolio" class="nav-link">Karya</a></li>
+                <li><a href="#contact" class="nav-link">Hubungi</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+       HERO SECTION (COVER BROSUR)
+       ========================================================================== */ -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            
+            <div class="hero-content reveal-left active">
+                <div class="hero-pretitle">Florist profesional</div>
+                <h1 class="hero-title">Welly<br>Laisimau</h1>
+                <div class="hero-subtitle">Botanical Artist</div>
+                <div class="hero-divider"></div>
+                <p class="hero-desc">
+                    Memadukan kecintaan mendalam pada alam dengan goresan sketsa visual untuk menghadirkan kreasi rangkaian bunga premium yang hidup, berseni, dan berjiwa.
+                </p>
+                
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Kupang, NTT</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>Seni & Alam</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#portfolio" class="btn btn-primary">Lihat Karya <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-outline">Mulai Memesan</a>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal-right active">
+                <div class="arch-decor-dot"></div>
+                <div class="arch-decor-yellow"></div>
+                
+                <!-- Kubah Melengkung Frame khas Brosur -->
+                <div class="arch-frame">
+                    <img src="images/wel.jpg" alt="Welly Laisimau">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- URL brosur di bagian bawah hero (khas contoh.png) -->
+        <div class="hero-web-url">www.wellylaisimau.com</div>
+
+        <div class="scroll-down" id="scroll-to-about">
+            <span>Scroll</span>
+            <i class="fa-solid fa-arrow-down"></i>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       ABOUT SECTION (HALAMAN DALAM BROSUR)
+       ========================================================================== */ -->
+    <section class="about" id="about">
+        <!-- Teks dekorasi vertikal -->
+        <div class="vertical-text-right">DRAW • GROW • BLOOM</div>
+        
+        <div class="container about-grid">
+            
+            <div class="about-visual reveal-left">
+                <div class="about-image-container">
+                    <!-- Aksen Garis Kuning Miring Menyilang -->
+                    <div class="about-image-overlay-stroke"></div>
+                    
+                    <!-- Bingkai Arch Lurus Bawah -->
+                    <div class="about-arch-frame">
+                        <!-- Menggunakan karya sketsa botani Welly sebagai representasi hobi menggambarnya -->
+                        <img src="images/drawing.png" alt="Sketsa Botani Menggambar">
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-content reveal-right">
+                <div class="hero-pretitle">Siapa Saya</div>
+                <h2 class="about-title">Tentang Saya</h2>
+                <div class="hero-divider"></div>
+                <p class="about-desc">
+                    Lahir dan berkembang di kota **Kupang**, Nusa Tenggara Timur, saya selalu menemukan kedamaian dalam keindahan natural flora sekitar. Hasrat saya pada dunia tumbuhan tidak melulu tumbuh dari profesi sebagai **Florist**, melainkan merupakan kristalisasi dari dua hobi besar yang saya tekuni setiap hari: **Menggambar (Drawing)** dan **Berkebun (Gardening)**. Bagi saya, merangkai kelopak demi kelopak adalah bentuk menggambar tiga dimensi secara langsung di kehidupan nyata.
+                </p>
+
+                <!-- Box Filosofi / Visi Misi khas Brosur -->
+                <div class="about-philosophy-grid">
+                    <div class="philosophy-box">
+                        <span class="philosophy-num">01</span>
+                        <h3 class="philosophy-title">Hobi & Inspirasi</h3>
+                        <p class="philosophy-text">
+                            <strong>Menggambar & Berkebun:</strong> Dari berkebun saya mempelajari anatomi dan memahami pertumbuhan tanaman, dan melalui menggambar saya mengasah sensibilitas bentuk serta warna botani secara visual.
+                        </p>
+                    </div>
+                    
+                    <div class="philosophy-box">
+                        <span class="philosophy-num">02</span>
+                        <h3 class="philosophy-title">Karya & Profesi</h3>
+                        <p class="philosophy-text">
+                            <strong>Floristry Kreatif:</strong> Menciptakan aransemen bunga segar kustom, instalasi dekorasi floral, dan buket estetik yang menceritakan emosi personal Anda di setiap helai mahkota bunga.
+                        </p>
+                    </div>
+                </div>
+
+                <a href="#contact" class="btn btn-primary">Kenali Lebih Jauh</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       INTERACTIVE PORTFOLIO GALLERY
+       ========================================================================== */ -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            
+            <div class="portfolio-header reveal">
+                <span class="portfolio-pretitle">Koleksi Portofolio</span>
+                <h2 class="portfolio-title">Karya & Kreasi Pilihan</h2>
+                <div class="portfolio-divider"></div>
+            </div>
+
+            <!-- Tab Filter Kategori -->
+            <div class="portfolio-tabs reveal">
+                <button class="tab-btn active" data-filter="all">Semua Karya</button>
+                <button class="tab-btn" data-filter="florist">Floristry</button>
+                <button class="tab-btn" data-filter="drawing">Sketsa Botani</button>
+                <button class="tab-btn" data-filter="gardening">Berkebun</button>
+            </div>
+
+            <!-- Grid Galeri -->
+            <div class="portfolio-grid">
+                
+                <!-- Item 1 - Florist -->
+                <div class="portfolio-card reveal" data-category="florist">
+                    <div class="card-img-wrapper">
+                        <img src="images/florist.png" alt="Rangkaian Bunga Premium">
+                        <div class="card-overlay">
+                            <div class="overlay-icon">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">Floristry</span>
+                        <h3 class="card-title">Golden Autumn Bouquet</h3>
+                        <p class="card-desc">Aransemen buket premium bernuansa warna hangat dedaunan musim gugur yang eksklusif.</p>
+                        <a href="#contact" class="card-link">Pesan Serupa <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </div>
+
+                <!-- Item 2 - Drawing -->
+                <div class="portfolio-card reveal" data-category="drawing">
+                    <div class="card-img-wrapper">
+                        <img src="images/drawing.png" alt="Sketsa Anggrek Pensil">
+                        <div class="card-overlay">
+                            <div class="overlay-icon">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">Sketsa Botani</span>
+                        <h3 class="card-title">Orchid & Monstera Sketch</h3>
+                        <p class="card-desc">Gambar pensil dan tinta detail tinggi di atas kertas bertekstur, menangkap siluet khas daun monstera.</p>
+                        <a href="#contact" class="card-link">Lihat Detail <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </div>
+
+                <!-- Item 3 - Gardening -->
+                <div class="portfolio-card reveal" data-category="gardening">
+                    <div class="card-img-wrapper">
+                        <img src="images/gardening.png" alt="Taman Tropis Kupang">
+                        <div class="card-overlay">
+                            <div class="overlay-icon">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <span class="card-category">Berkebun</span>
+                        <h3 class="card-title">Tropical Shade Garden</h3>
+                        <p class="card-desc">Penataan taman rumah bergaya tropis asri di Kupang dengan sirkulasi cahaya matahari sore yang teduh.</p>
+                        <a href="#contact" class="card-link">Pelajari Desain <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       HUBUNGI SAYA (CONTACT SECTION)
+       ========================================================================== */ -->
+    <section class="contact" id="contact">
+        <!-- Segitiga emas kanan bawah dekoratif -->
+        <div class="decor-triangle-br"></div>
+        
+        <div class="container contact-grid">
+            
+            <div class="contact-info reveal-left">
+                <span class="contact-pretitle">Hubungi Saya</span>
+                <h2 class="contact-title">Mari Rencanakan<br>Kreasi Bersama</h2>
+                <div class="contact-divider"></div>
+                <p class="contact-desc">
+                    Tertarik memesan rangkaian bunga kustom untuk pesta, hadiah terkasih, atau ingin mendiskusikan penataan taman tropis di rumah Anda? Jangan ragu untuk meninggalkan pesan atau langsung menghubungi saya.
+                </p>
+
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <div class="contact-detail-title">Lokasi Kerja</div>
+                            <div class="contact-detail-text">Kupang, Nusa Tenggara Timur, ID</div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div class="contact-detail-title">Kirim Email</div>
+                            <div class="contact-detail-text">hello@wellylaisimau.com</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="contact-detail-title">Nomor WhatsApp</div>
+                            <div class="contact-detail-text">+62 812-3456-7890</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulir Kontak Modern -->
+            <div class="contact-form-wrapper reveal-right">
+                <h3 class="form-title">Kirim Pesan</h3>
+                
+                <div class="form-alert" id="form-success-alert">
+                    Terima kasih! Pesan Anda telah berhasil terkirim. Welly akan segera menghubungi Anda kembali!
+                </div>
+
+                <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nama Lengkap</label>
+                        <input type="text" id="name" class="form-input" placeholder="Masukkan nama Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Alamat Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="contoh@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest" class="form-label">Kebutuhan Layanan</label>
+                        <select id="interest" class="form-input" required>
+                            <option value="" disabled selected>Pilih Layanan</option>
+                            <option value="Florist Buket">Pemesanan Rangkaian Bunga / Buket</option>
+                            <option value="Dekorasi Acara">Dekorasi Floral Pesta & Acara</option>
+                            <option value="Desain Sketsa">Kustom Sketsa Sketsa Seni Botani</option>
+                            <option value="Konsultasi Taman">Konsultasi / Tata Taman Hijau</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Pesan Detail</label>
+                        <textarea id="message" class="form-input" placeholder="Tulis rencana menarik Anda di sini..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       FOOTER
+       ========================================================================== */ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div>
+                    <a href="#" class="logo footer-logo">
+                        <div class="logo-badge">W</div>
+                        <div class="logo-text">WELLY<span>LAISIMAU</span></div>
+                    </a>
+                    <p class="footer-desc">
+                        Menggabungkan seni murni, ketekunan berkebun, dan kreasi florist untuk menyebarkan kebahagiaan botanik.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://instagram.com" class="social-icon" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://whatsapp.com" class="social-icon" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="mailto:hello@wellylaisimau.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="#" class="social-icon" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Tautan Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Beranda</a></li>
+                        <li><a href="#about">Tentang Saya</a></li>
+                        <li><a href="#portfolio">Karya Portofolio</a></li>
+                        <li><a href="#contact">Hubungi Welly</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Jam Pelayanan</h4>
+                    <ul class="footer-hours-list">
+                        <li>Senin - Jumat: <span>08.00 - 18.00 WITA</span></li>
+                        <li>Sabtu: <span>09.00 - 15.00 WITA</span></li>
+                        <li>Minggu: <span>Tutup (Hanya Janji Temu)</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Welly Laisimau. All Rights Reserved. Florist & Botanical Artist Kupang.</p>
+                <p>Designed with <i class="fa-solid fa-heart" style="color: var(--gold-primary);"></i> inspired by Elegant Brochures</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DEKORASI GEOMETRIS WEDGE KIRI BAWAH BROSUR -->
+    <div class="decor-wedge-bl">
+        <div class="vertical-text-left">ART • NATURE • BALANCE</div>
+    </div>
+
+
+    <!-- ==========================================================================
+       INTERAKTIVITAS JAVASCRIPT
+       ========================================================================== */ -->
+    <script>
+        // 1. STICKY HEADER & ACTIVE NAV LINK ON SCROLL
+        const header = document.getElementById('header');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            // Efek Blur Header saat digulir
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Highlight tautan menu aktif berdasarkan posisi scroll
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current || 
+                   (link.getAttribute('href') === '#' && current === 'home')) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 2. MOBILE BURGER MENU TOGGLE
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Menutup menu jika tautan navigasi di-klik (pada perangkat mobile)
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // 3. SCROLL REVEAL ANIMATIONS (INTERSECTION OBSERVER)
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Elemen yang sudah muncul tidak perlu dipantau lagi
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // 4. PORTFOLIO TABS FILTER LOGIC
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Hapus kelas aktif dari semua tab
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                portfolioCards.forEach(card => {
+                    // Animasi mengecil saat difilter
+                    card.style.transform = 'scale(0.85)';
+                    card.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.classList.remove('hidden');
+                            setTimeout(() => {
+                                card.style.transform = 'scale(1)';
+                                card.style.opacity = '1';
+                            }, 50);
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    }, 300);
+                });
+            });
+        });
+
+        // 5. INTERACTIVE FORM SUBMISSION SIMULATION
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const alertBox = document.getElementById('form-success-alert');
+            
+            // Mengubah teks tombol saat mengirim
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Mengirim Pesan... <i class="fa-solid fa-spinner fa-spin"></i>';
+            
+            // Simulasi delay pengiriman server
+            setTimeout(() => {
+                alertBox.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+                
+                // Reset Form
+                event.target.reset();
+                
+                // Scroll ke notifikasi sukses
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Sembunyikan notifikasi setelah 8 detik
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 8000);
+            }, 1500);
+        }
+
+        // 6. SCROLL TO ABOUT ACTION
+        document.getElementById('scroll-to-about').addEventListener('click', () => {
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
